@@ -1,0 +1,136 @@
+@use '@angular/material' as mat;
+
+// ================================================
+// TEMA CORPORATIVO AGROSTOCK
+// Paleta: Amarillo Industrial + Negro + Gris oscuro
+// ================================================
+
+// Paleta primaria: Amarillo/Dorado
+$yellow-palette: (
+  50:   #FFF8E1, 100: #FFECB3, 200: #FFE082,
+  300:  #FFD54F, 400: #FFCA28, 500: #FFB800,
+  600:  #FFB300, 700: #FFA000, 800: #FF8F00,
+  900:  #FF6F00,
+  contrast: (
+    50: #000, 100: #000, 200: #000, 300: #000,
+    400: #000, 500: #000, 600: #000, 700: #000,
+    800: #fff, 900: #fff
+  )
+);
+
+// Paleta accent: Gris Oscuro/Negro Industrial
+$dark-palette: (
+  50: #ECEFF1, 100: #CFD8DC, 200: #B0BEC5,
+  300: #90A4AE, 400: #78909C, 500: #546E7A,
+  600: #37474F, 700: #263238, 800: #1C262B,
+  900: #111B21,
+  contrast: (
+    50: #000, 100: #000, 200: #000, 300: #000,
+    400: #fff, 500: #fff, 600: #fff, 700: #fff,
+    800: #fff, 900: #fff
+  )
+);
+
+$primary: mat.m2-define-palette($yellow-palette, 500, 300, 700);
+$accent:  mat.m2-define-palette($dark-palette, 700, 500, 900);
+$warn:    mat.m2-define-palette(mat.$m2-red-palette);
+
+$theme: mat.m2-define-light-theme((
+  color: (primary: $primary, accent: $accent, warn: $warn),
+  typography: mat.m2-define-typography-config(
+    $font-family: "'Inter', 'Roboto', sans-serif"
+  ),
+  density: 0
+));
+
+@include mat.all-component-themes($theme);
+
+// ================================================
+// VARIABLES GLOBALES
+// ================================================
+:root {
+  --yellow:       #FFB800;
+  --yellow-dark:  #FFA000;
+  --yellow-light: #FFE082;
+  --black:        #111B21;
+  --dark:         #263238;
+  --gray:         #546E7A;
+  --gray-light:   #ECEFF1;
+  --white:        #FFFFFF;
+  --danger:       #D32F2F;
+  --success:      #388E3C;
+}
+
+// ================================================
+// RESET Y BASE
+// ================================================
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+// Google Fonts import
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+// ================================================
+// UTILIDADES GLOBALES
+// ================================================
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  @media (max-width: 600px) { padding: 0 16px; }
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 8px;
+
+  span { color: var(--yellow); }
+}
+
+.section-subtitle {
+  color: var(--gray);
+  font-size: 1rem;
+  margin-bottom: 40px;
+}
+
+// Botón principal amarillo
+.btn-primary {
+  background: var(--yellow) !important;
+  color: var(--black) !important;
+  font-weight: 600 !important;
+
+  &:hover { background: var(--yellow-dark) !important; }
+}
+
+// Chip de tipo producto
+.chip-maquinaria { background: #1565C0; color: white; }
+.chip-implemento { background: #2E7D32; color: white; }
+.chip-repuesto   { background: var(--yellow); color: var(--black); }
+
+// Snackbar global
+.snack-success .mdc-snackbar__surface { background: var(--success) !important; }
+.snack-error   .mdc-snackbar__surface { background: var(--danger) !important; }
+
+// Material overrides
+.mat-mdc-raised-button.mat-primary {
+  background-color: var(--yellow) !important;
+  color: var(--black) !important;
+}
+
+.mat-toolbar.mat-primary {
+  background: var(--black) !important;
+  color: var(--white) !important;
+}

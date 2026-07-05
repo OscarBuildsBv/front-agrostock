@@ -1,0 +1,46 @@
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <span class="logo-text">Agro<strong>Stock</strong></span>
+        <p>Maquinaria agrícola, implementos y repuestos de calidad para el campo peruano.</p>
+        <div class="social-links">
+          <a href="#"><mat-icon>facebook</mat-icon></a>
+          <a href="#"><mat-icon>language</mat-icon></a>
+          <a href="#"><mat-icon>phone</mat-icon></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Productos</h4>
+        <a routerLink="/catalog" [queryParams]="{type:'MAQUINARIA'}">Maquinaria</a>
+        <a routerLink="/catalog" [queryParams]="{type:'IMPLEMENTO'}">Implementos</a>
+        <a routerLink="/catalog" [queryParams]="{type:'REPUESTO'}">Repuestos</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Mi Cuenta</h4>
+        <a routerLink="/login">Iniciar Sesión</a>
+        <a routerLink="/register">Registrarse</a>
+        <a routerLink="/orders">Mis Pedidos</a>
+        <a routerLink="/profile">Mi Perfil</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p><mat-icon class="icon-sm">location_on</mat-icon> Juliaca, Puno, Perú</p>
+        <p><mat-icon class="icon-sm">phone</mat-icon> +51 900 000 000</p>
+        <p><mat-icon class="icon-sm">email</mat-icon> ventas&#64;agrostock.pe</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© {{ year }} AgroStock. Todos los derechos reservados.</span>
+      <span>Desarrollado con Angular & Spring Boot</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,44 @@
+<div class="admin-page">
+  <div class="admin-header">
+    <h1>Panel de <span>Administración</span></h1>
+    <p>Resumen del sistema AgroStock</p>
+  </div>
+
+  <div *ngIf="stats" class="stats-grid">
+    <div class="stat-card blue">
+      <mat-icon>people</mat-icon>
+      <div><strong>{{ stats.totalUsers }}</strong><span>Usuarios</span></div>
+    </div>
+    <div class="stat-card yellow">
+      <mat-icon>inventory_2</mat-icon>
+      <div><strong>{{ stats.totalProducts }}</strong><span>Productos</span></div>
+    </div>
+    <div class="stat-card green">
+      <mat-icon>receipt_long</mat-icon>
+      <div><strong>{{ stats.totalOrders }}</strong><span>Pedidos totales</span></div>
+    </div>
+    <div class="stat-card orange">
+      <mat-icon>pending_actions</mat-icon>
+      <div><strong>{{ stats.pendingOrders }}</strong><span>Pedidos pendientes</span></div>
+    </div>
+    <div class="stat-card dark">
+      <mat-icon>attach_money</mat-icon>
+      <div><strong>S/. {{ stats.totalRevenue | number:'1.2-2' }}</strong><span>Ingresos totales</span></div>
+    </div>
+  </div>
+
+  <div class="admin-nav-cards">
+    <a routerLink="/admin/products" class="nav-card">
+      <mat-icon>inventory_2</mat-icon><span>Gestionar Productos</span>
+    </a>
+    <a routerLink="/admin/categories" class="nav-card">
+      <mat-icon>category</mat-icon><span>Gestionar Categorías</span>
+    </a>
+    <a routerLink="/admin/users" class="nav-card">
+      <mat-icon>manage_accounts</mat-icon><span>Gestionar Usuarios</span>
+    </a>
+    <a routerLink="/admin/orders" class="nav-card">
+      <mat-icon>local_shipping</mat-icon><span>Gestionar Pedidos</span>
+    </a>
+  </div>
+</div>

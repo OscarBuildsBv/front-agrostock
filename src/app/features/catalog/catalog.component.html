@@ -1,0 +1,80 @@
+<div class="catalog-hero">
+  <div class="container">
+    <h1>Catálogo de <span>Productos</span></h1>
+    <p>Encuentra maquinaria, implementos y repuestos para tu campo</p>
+  </div>
+</div>
+
+<div class="container catalog-layout">
+
+  <!-- FILTROS -->
+  <aside class="filters">
+    <h3>Filtrar por</h3>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Buscar producto</mat-label>
+      <input matInput [formControl]="searchCtrl" placeholder="Ej: tractor, filtro...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Tipo</mat-label>
+      <mat-select [(value)]="selectedType" (selectionChange)="onTypeChange($event.value)">
+        <mat-option value="">Todos</mat-option>
+        <mat-option value="MAQUINARIA">Maquinaria</mat-option>
+        <mat-option value="IMPLEMENTO">Implemento</mat-option>
+        <mat-option value="REPUESTO">Repuesto</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Categoría</mat-label>
+      <mat-select [(value)]="selectedCategory" (selectionChange)="onCategoryChange($event.value)">
+        <mat-option value="">Todas</mat-option>
+        <mat-option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="filter-tags">
+      <span *ngIf="selectedType" class="active-filter" (click)="onTypeChange('')">
+        {{ selectedType }} ✕
+      </span>
+    </div>
+  </aside>
+
+  <!-- PRODUCTOS -->
+  <main class="catalog-main">
+    <div class="catalog-header">
+      <span class="result-count">{{ products.length }} productos encontrados</span>
+    </div>
+
+    <div *ngIf="loading" class="loading-wrap">
+      <mat-spinner diameter="48" color="accent"></mat-spinner>
+    </div>
+
+    <div *ngIf="!loading && products.length === 0" class="empty-state">
+      <mat-icon>inventory_2</mat-icon>
+      <p>No se encontraron productos</p>
+    </div>
+
+    <div *ngIf="!loading" class="products-grid">
+      <mat-card *ngFor="let p of products" class="product-card">
+        <div class="product-img-wrap">
+          <img [src]="p.imageUrl || 'assets/placeholder.jpg'" [alt]="p.name" class="product-img">
+          <span class="product-badge" [ngClass]="getTypeClass(p.type)">{{ getTypeLabel(p.type) }}</span>
+          <span *ngIf="p.type === 'REPUESTO'" class="cart-badge">
+            <mat-icon>shopping_cart</mat-icon> Comprable
+          </span>
+        </div>
+        <mat-card-content>
+          <h3 class="product-name">{{ p.name }}</h3>
+          <p class="product-cat">{{ p.categoryName }}</p>
+          <div class="product-footer">
+            <span class="product-price">S/. {{ p.price | number:'1.2-2' }}</span>
+            <a [routerLink]="['/catalog', p.id]" mat-raised-button class="btn-primary btn-sm">Ver detalle</a>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </main>
+</div>

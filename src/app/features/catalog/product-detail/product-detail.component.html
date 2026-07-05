@@ -1,0 +1,49 @@
+<div class="container detail-page">
+  <a routerLink="/catalog" mat-button class="back-btn">
+    <mat-icon>arrow_back</mat-icon> Volver al catálogo
+  </a>
+
+  <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="48"></mat-spinner></div>
+
+  <div *ngIf="!loading && product" class="detail-grid">
+    <div class="detail-image">
+      <img [src]="product.imageUrl || 'assets/placeholder.jpg'" [alt]="product.name">
+      <span class="type-tag">{{ getTypeLabel(product.type) }}</span>
+    </div>
+
+    <div class="detail-info">
+      <p class="category-label">{{ product.categoryName }}</p>
+      <h1>{{ product.name }}</h1>
+      <p class="description">{{ product.description || 'Sin descripción disponible.' }}</p>
+
+      <div class="price-box">
+        <span class="price">S/. {{ product.price | number:'1.2-2' }}</span>
+        <span *ngIf="product.stock !== undefined" class="stock">
+          <mat-icon>inventory</mat-icon> Stock: {{ product.stock }} unid.
+        </span>
+      </div>
+
+      <!-- Solo REPUESTO se puede comprar -->
+      <div *ngIf="product.type === 'REPUESTO'" class="cart-actions">
+        <div class="qty-control">
+          <button mat-icon-button (click)="quantity > 1 ? quantity = quantity - 1 : null">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span class="qty">{{ quantity }}</span>
+          <button mat-icon-button (click)="quantity = quantity + 1">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+        <button mat-raised-button class="btn-primary btn-cart" (click)="addToCart()" [disabled]="addingToCart">
+          <mat-icon>shopping_cart</mat-icon>
+          {{ addingToCart ? 'Agregando...' : 'Agregar al carrito' }}
+        </button>
+      </div>
+
+      <div *ngIf="product.type !== 'REPUESTO'" class="info-notice">
+        <mat-icon>info</mat-icon>
+        Este producto es solo para exhibición en catálogo. Para cotizar, contáctanos.
+      </div>
+    </div>
+  </div>
+</div>

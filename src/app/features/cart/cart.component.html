@@ -1,0 +1,53 @@
+<div class="page-header">
+  <div class="container">
+    <h1>Mi <span>Carrito</span></h1>
+  </div>
+</div>
+
+<div class="container cart-layout">
+  <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="48"></mat-spinner></div>
+
+  <ng-container *ngIf="!loading">
+    <div *ngIf="!cart || cart.items.length === 0" class="empty-cart">
+      <mat-icon>shopping_cart</mat-icon>
+      <h2>Tu carrito está vacío</h2>
+      <p>Agrega repuestos desde el catálogo</p>
+      <a routerLink="/catalog" [queryParams]="{type:'REPUESTO'}" mat-raised-button class="btn-primary">Ver Repuestos</a>
+    </div>
+
+    <ng-container *ngIf="cart && cart.items.length > 0">
+      <div class="cart-items">
+        <div *ngFor="let item of cart.items" class="cart-item">
+          <img [src]="item.productImageUrl || 'assets/placeholder.jpg'" [alt]="item.productName">
+          <div class="item-info">
+            <h3>{{ item.productName }}</h3>
+            <p>S/. {{ item.price | number:'1.2-2' }} c/u</p>
+          </div>
+          <div class="qty-control">
+            <button mat-icon-button (click)="updateQty(item, item.quantity - 1)"><mat-icon>remove</mat-icon></button>
+            <span>{{ item.quantity }}</span>
+            <button mat-icon-button (click)="updateQty(item, item.quantity + 1)"><mat-icon>add</mat-icon></button>
+          </div>
+          <span class="subtotal">S/. {{ item.subtotal | number:'1.2-2' }}</span>
+          <button mat-icon-button color="warn" (click)="remove(item)"><mat-icon>delete</mat-icon></button>
+        </div>
+      </div>
+
+      <div class="cart-summary">
+        <h3>Resumen</h3>
+        <div class="summary-row">
+          <span>Subtotal ({{ cart.items.length }} productos)</span>
+          <strong>S/. {{ cart.total | number:'1.2-2' }}</strong>
+        </div>
+        <div class="summary-row total">
+          <span>TOTAL</span>
+          <strong>S/. {{ cart.total | number:'1.2-2' }}</strong>
+        </div>
+        <a routerLink="/checkout" mat-raised-button class="btn-primary btn-checkout">
+          Proceder al pago →
+        </a>
+        <button mat-stroked-button class="btn-clear" (click)="clearCart()">Vaciar carrito</button>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>

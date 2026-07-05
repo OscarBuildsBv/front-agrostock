@@ -1,0 +1,100 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <p class="hero-eyebrow">Agro Maquinarias — AgroStock</p>
+    <h1>Equipamiento Agrícola<br /><span>de Alta Calidad</span></h1>
+    <p class="hero-desc">
+      Maquinaria, implementos y repuestos para el campo peruano. Distribución directa desde Juliaca,
+      Puno.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/catalog" mat-raised-button class="btn-primary">Ver Catálogo</a>
+      <a
+        routerLink="/catalog"
+        [queryParams]="{ type: 'REPUESTO' }"
+        mat-stroked-button
+        class="btn-outline"
+        >Comprar Repuestos</a
+      >
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>500+</strong><span>Productos</span></div>
+      <div class="stat"><strong>15+</strong><span>Años de exp.</span></div>
+      <div class="stat"><strong>100%</strong><span>Garantía</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORÍAS -->
+<section class="categories-section">
+  <div class="container">
+    <h2 class="section-title">Líneas de <span>Producto</span></h2>
+    <p class="section-subtitle">Equipamos el campo peruano con tecnología de primer nivel</p>
+    <div class="type-cards">
+      <a routerLink="/catalog" [queryParams]="{ type: 'MAQUINARIA' }" class="type-card">
+        <div class="type-icon">🚜</div>
+        <h3>Maquinaria</h3>
+        <p>Tractores, cosechadoras y equipos de alto rendimiento</p>
+        <span class="type-link">Ver todo →</span>
+      </a>
+      <a routerLink="/catalog" [queryParams]="{ type: 'IMPLEMENTO' }" class="type-card">
+        <div class="type-icon">⚙️</div>
+        <h3>Implementos</h3>
+        <p>Accesorios y herramientas para optimizar tu trabajo</p>
+        <span class="type-link">Ver todo →</span>
+      </a>
+      <a routerLink="/catalog" [queryParams]="{ type: 'REPUESTO' }" class="type-card featured">
+        <div class="type-icon">🔧</div>
+        <h3>Repuestos</h3>
+        <p>Piezas originales. Agrega al carrito y compra en línea</p>
+        <span class="type-link">Comprar →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS DESTACADOS -->
+<section class="products-section">
+  <div class="container">
+    <h2 class="section-title">Productos <span>Destacados</span></h2>
+    <p class="section-subtitle">Selección de nuestro catálogo más solicitado</p>
+    <div class="products-grid">
+      <mat-card *ngFor="let p of products" class="product-card">
+        <div class="product-img-wrap">
+          <img [src]="p.imageUrl || 'assets/placeholder.jpg'" [alt]="p.name" class="product-img" />
+          <span class="product-badge" [ngClass]="getTypeClass(p.type)">{{
+            getTypeLabel(p.type)
+          }}</span>
+        </div>
+        <mat-card-content>
+          <h3 class="product-name">{{ p.name }}</h3>
+          <p class="product-desc">
+            {{ p.description | slice: 0 : 80
+            }}{{ p.description && p.description.length > 80 ? '...' : '' }}
+          </p>
+          <div class="product-footer">
+            <span class="product-price">S/. {{ p.price | number: '1.2-2' }}</span>
+            <a [routerLink]="['/catalog', p.id]" mat-raised-button class="btn-primary btn-sm"
+              >Ver detalle</a
+            >
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div class="ver-todo">
+      <a routerLink="/catalog" mat-stroked-button>Ver catálogo completo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER CTA -->
+<section class="cta-banner">
+  <div class="container cta-inner">
+    <div>
+      <h2>¿Necesitas un repuesto urgente?</h2>
+      <p>Tenemos stock disponible. Haz tu pedido en línea y coordina la entrega.</p>
+    </div>
+    <a routerLink="/register" mat-raised-button class="btn-primary btn-lg">Crear cuenta gratis</a>
+  </div>
+</section>
